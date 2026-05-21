@@ -1,0 +1,150 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ─── Semantic color tokens (change per theme) ─── */
+:root {
+  --bg: #F9F9F7;
+  --surface: #FFFFFF;
+  --border-col: #E5E5E0;
+  --text-primary: #111111;
+  --text-secondary: #555550;
+}
+
+.dark {
+  --bg: #0C0C0C;
+  --surface: #161616;
+  --border-col: #2A2A2A;
+  --text-primary: #F0F0EE;
+  --text-secondary: #A0A09A;
+}
+
+/* ─── Tailwind v4 design tokens ─── */
+@theme inline {
+  /* Colors */
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-border-col: var(--border-col);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-accent: #1D4ED8;
+  --color-accent-hover: #1E40AF;
+
+  /* Fonts (mapped from next/font CSS vars) */
+  --font-display: var(--font-syne);
+  --font-body: var(--font-outfit);
+  --font-mono: var(--font-jetbrains);
+
+  /* Spacing */
+  --spacing-section: 6rem;
+  --spacing-container: 1.5rem;
+
+  /* Border radius */
+  --radius-card: 0.75rem;
+  --radius-tag: 0.25rem;
+  --radius-btn: 0.375rem;
+}
+
+/* ─── Base resets ─── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 4rem;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text-primary);
+  font-family: var(--font-outfit), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.6;
+}
+
+/* ─── Focus ring ─── */
+:focus-visible {
+  outline: 2px solid #1D4ED8;
+  outline-offset: 2px;
+}
+
+/* ─── Scrollbar (minimal) ─── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-col);
+  border-radius: 3px;
+}
+
+/* ─── Gradient text ─── */
+@keyframes gradient-shift {
+  0%, 100% { background-position: 0% 50%; }
+  50%       { background-position: 100% 50%; }
+}
+
+.gradient-text {
+  background: linear-gradient(
+    135deg,
+    var(--text-primary) 0%,
+    #1D4ED8 35%,
+    #60A5FA 55%,
+    var(--text-primary) 100%
+  );
+  background-size: 300% 300%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradient-shift 6s ease infinite;
+}
+
+/* ─── Floating orbs ─── */
+@keyframes float-up {
+  0%, 100% { transform: translateY(0px) scale(1); }
+  50%       { transform: translateY(-28px) scale(1.06); }
+}
+@keyframes float-down {
+  0%, 100% { transform: translateY(0px) scale(1.04); }
+  50%       { transform: translateY(24px) scale(0.97); }
+}
+@keyframes glow-pulse {
+  0%, 100% { opacity: 0.25; }
+  50%       { opacity: 0.5; }
+}
+
+.orb-float-up   { animation: float-up   9s ease-in-out infinite; }
+.orb-float-down { animation: float-down 11s ease-in-out infinite; }
+.orb-glow       { animation: glow-pulse  7s ease-in-out infinite; }
+
+/* ─── Typewriter cursor blink ─── */
+@keyframes cursor-blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+.cursor-blink { animation: cursor-blink 0.9s step-end infinite; }
+
+/* ─── Skill card shimmer on hover ─── */
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+
+/* ─── Scroll progress bar ─── */
+.scroll-progress {
+  transform-origin: 0%;
+}
+
+/* ─── Reduced motion ─── */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
